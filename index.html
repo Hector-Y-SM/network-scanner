@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escáner de Red</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Escaner de Red</h1>
+        </div>
+
+        <div class="controls">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="networkInput" 
+                    placeholder="Red a escanear (ej: 192.168.1.0/24)"
+                    value="192.168.1.0/24"
+                >
+                <button class="btn btn-primary" id="scanBtn" onclick="scanNetwork()">
+                    Escanear Red
+                </button>
+                <button class="btn btn-secondary" id="clearBtn" onclick="clearDevices()">
+                    Limpiar Todo
+                </button>
+            </div>
+
+            <div id="alertContainer"></div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total</h3>
+                    <div class="number" id="totalDevices">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Activos</h3>
+                    <div class="number" id="activeDevices" style="color: #28a745;">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Inactivos</h3>
+                    <div class="number" id="inactiveDevices" style="color: #6c757d;">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="devices">
+            <div id="devicesContainer">
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M11,17V16H9V14H13V13H10A1,1 0 0,1 9,12V9A1,1 0 0,1 10,8H14V9H16V11H12V12H15A1,1 0 0,1 16,13V16A1,1 0 0,1 15,17H11Z"/>
+                    </svg>
+                    <h2>No hay dispositivos detectados</h2>
+                    <p>Inicia un escaneo para descubrir dispositivos en tu red</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>
